@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車城國小｜午餐菜單</title>
+<meta name="description" content="屏東縣車城國民小學暨幼兒園每月午餐菜單">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b62'/%3E%3Cpath d='M6 16h20a10 10 0 0 1-20 0z' fill='%23fff'/%3E%3Cpath d='M12 12c0-2 2-2 2-4M18 12c0-2 2-2 2-4' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#18302d;--sub:#526662;--line:#cfdad7;--teal:#0f6b62;--tint:#e9f3f1;--org:#dff0d3;--sweet:#fbdfc9;--off:#f2f2ee;--now:#fff6d6}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#app{max-width:1240px;margin:0 auto;padding:14px 14px 18px;container-type:inline-size}
+header{display:flex;align-items:center;gap:12px;position:relative}
+h1{font-size:25px;line-height:1.3;margin:0;flex:1;letter-spacing:.02em}
+h2{font-size:19px;margin:0}
+button,summary,.menu a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e0912f;outline-offset:2px}
+.dots{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.dots:hover{background:var(--tint)}
+.menu{position:absolute;right:0;top:52px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #18302d2b;padding:6px;min-width:230px}
+.menu a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none}
+.menu a:hover,.menu a:focus{background:var(--tint)}
+[hidden]{display:none!important}
+.months{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.months button{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.months button:hover{background:var(--tint)}
+.months button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.today{background:var(--now);border-radius:14px;padding:12px 18px 14px;margin:0 0 16px;display:grid;gap:4px 24px;align-items:center}
+.today .when{font-weight:700;line-height:1.35}.today .when b{display:block;font-size:25px;line-height:1.25}
+.today ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px}
+.today li{white-space:nowrap}.today li span{display:block;font-size:14px;color:var(--sub);line-height:1.3}.today li b{font-size:20px;font-weight:700}
+/* 月表：寬螢幕 */
+.full{display:none;border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px;line-height:1.3}
+.full caption{font-size:19px;font-weight:700;padding:0 0 8px;text-align:left}.full caption span{float:right;font-size:16px;font-weight:400;color:var(--sub);padding-top:3px}
+.full th,.full td{border:1px solid var(--line);text-align:center;padding:5px 2px;height:36px}
+.full thead th{background:var(--tint);font-weight:700}.full thead .s{font-size:14px;line-height:1.25;letter-spacing:-.03em}
+.full tbody th{white-space:nowrap;font-weight:700}
+.full .n{font-size:14px;font-variant-numeric:tabular-nums}
+.full tr.w>*{border-top:2px solid #6f8f8a}
+.full tr.now>*{background:var(--now)}
+.org,.full tr.now .org{background:var(--org)}.sweet,.full tr.now .sweet{background:var(--sweet)}.off{background:var(--off);color:var(--sub)}
+.now th small{display:block;font-size:14px;color:#8a4b00;line-height:1.1}
+/* 週卡：手機與較窄的嵌入框 */
+.weeks>h2{margin:0 0 8px}
+details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:#fff}
+summary{list-style:none;padding:11px 16px;min-height:46px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--teal);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+summary:hover{background:var(--tint)}summary small{font-size:15px;font-weight:400;color:#8a4b00}
+.days{padding:0 16px 4px}
+.day{display:grid;grid-template-columns:62px 1fr;gap:0 12px;padding:11px 0;border-top:1px solid var(--line)}
+.day.now{background:var(--now);margin:0 -16px;padding:11px 16px}
+.day .dt{font-weight:700;line-height:1.3}.day .dt span{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.day .main{font-weight:700;font-size:20px;line-height:1.35}
+.day .rest{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:17px}
+.day mark{color:inherit;border-radius:5px;padding:0 6px;margin:0 -2px}
+.day .kcal{font-size:15px;color:var(--sub)}
+.nut{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.nut summary{font-weight:400;font-size:16px;color:var(--teal)}
+.nut table{border-collapse:collapse;width:calc(100% - 20px);margin:0 10px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.nut th,.nut td{border-top:1px solid var(--line);padding:5px 2px;text-align:center}.nut tbody th{text-align:left;font-weight:400;line-height:1.3}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;margin:12px 0 0;padding:0;list-style:none}
+.key i{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid #0001;vertical-align:-3px;margin-right:6px}
+footer{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--sub);display:flex;flex-wrap:wrap;gap:0 20px;justify-content:space-between}
+.sk{border-radius:12px;background:linear-gradient(90deg,#edf1f0 25%,#f8faf9 50%,#edf1f0 75%) 0/300% 100%;animation:s 1.3s linear infinite;margin:0 0 12px}
+@keyframes s{from{background-position:100% 0}to{background-position:-50% 0}}
+.err{padding:22px;text-align:center;background:var(--off);border-radius:12px}.err button{margin-top:10px;min-height:44px;padding:6px 20px;border-radius:10px;border:0;background:var(--teal);color:#fff}
+@container (min-width:560px){.today{grid-template-columns:auto 1fr}}
+@container (min-width:720px){
+ .day,.day.now{display:block;border:0;margin:0;padding:10px 12px;border-radius:10px}
+ .days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 6px 8px}
+ .day .rest{display:block}.day .rest>*{display:block}.day .rest mark{width:fit-content}
+ .day .dt span{display:inline;margin-left:6px}
+}
+@container (min-width:1060px){.full{display:table}.weeks{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ #app{padding:0;max-width:none;container-type:normal}.dots,.menu,.months,.today,.weeks{display:none!important}
+ .full{display:table;font-size:11.5px}.full th,.full td{height:0;padding:2.5px 1px}.full .n,.full thead .s{font-size:9.5px}
+ .full tr.now>*{background:none}.now th small{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:16px}.full caption{font-size:14px}.key,footer{font-size:11px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <h1>車城國小｜午餐菜單</h1>
+  <button class="dots" id="dots" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="更多功能">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>
+  </button>
+  <div class="menu" id="menu" hidden>
+   <a id="aImg" target="_blank" rel="noopener">開啟菜單圖片</a>
+   <a id="aPrint" target="_blank" rel="noopener">列印這個月</a>
+   <a id="aFull" target="_blank" rel="noopener">開新分頁看全頁</a>
+  </div>
+ </header>
+ <main id="view" aria-busy="true"><div class="sk" style="height:44px;width:60%;margin-top:12px"></div><div class="sk" style="height:96px"></div><div class="sk" style="height:420px"></div></main>
+ <footer><span>車城國小資訊老師徐吉德整理製作@2026</span><span id="upd"></span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},view=$('view'),q=new URLSearchParams(location.search);
+var F=[['staple','主食'],['main','主菜'],['side','副菜'],['veg','青菜'],['soup','湯'],['extra','水果']];
+var N=['全穀雜糧類(份)','豆魚蛋肉類(份)','蔬菜類(份)','油脂與堅果類(份)','水果類(份)','乳品類(份)','熱量(大卡)','醣類(g)','蛋白質(g)','脂肪(g)'];
+var W=[5,4.4,6.2,10,14.4,7,11.6,7,3,3,3,3,3,3,3.2,4.2,4.1,4];
+var data,cur,today=q.get('today')||new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function md(d){var p=d.split('-');return +p[1]+'/'+ +p[2]}
+function week(d){var t=new Date(d+'T00:00:00Z');return Math.floor((t/864e5+3)/7)}
+function tint(r,k){return k==='veg'&&/有機/.test(r.veg)?'org':k==='soup'&&r.sweet?'sweet':''}
+function nextMeal(){var a=[];data.months.forEach(function(m){m.days.forEach(function(r){if(r.d>=today)a.push(r)})});a.sort(function(x,y){return x.d<y.d?-1:1});
+ return a[0]&&a[0].d===today?a[0]:a.filter(function(r){return !r.holiday})[0]}
+function todayBox(){var r=nextMeal();if(!r)return'';
+ var h='<section class="today"><div class="when">'+(r.d===today?'今天':'下一次供餐')+'<b>'+md(r.d)+' 週'+e(r.wd)+'</b></div>';
+ if(r.holiday)return h+'<div><b>'+e(r.holiday)+'</b></div></section>';
+ return h+'<ul>'+F.filter(function(f){return r[f[0]]}).map(function(f){return'<li><span>'+(f[0]==='extra'?'水果／飲品':f[1])+'</span><b>'+e(r[f[0]])+'</b></li>'}).join('')+'</ul></section>'}
+function table(m){var last;
+ return'<table class="full"><caption>'+e(m.roc)+' 學生午餐菜單'+(m.people?'<span>人數 '+e(m.people)+'</span>':'')+'</caption><colgroup>'+W.map(function(w){return'<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr><th>日期</th><th>星期</th>'+
+ F.map(function(f){return'<th scope="col">'+f[1]+'</th>'}).join('')+N.map(function(n){return'<th scope="col" class="s">'+n.replace('(','<br>(')+'</th>'}).join('')+'</tr></thead><tbody>'+
+ m.days.map(function(r){var k=week(r.d),c=(last!==undefined&&k!==last?'w ':'')+(r.d===today?'now':'');last=k;
+  return'<tr class="'+c+'"><th scope="row">'+md(r.d)+(r.d===today?'<small>今天</small>':'')+'</th><td>週'+e(r.wd)+'</td>'+(r.holiday?'<td colspan="16" class="off">'+e(r.holiday)+'</td>':
+  F.map(function(f){return'<td class="'+tint(r,f[0])+'">'+e(r[f[0]])+'</td>'}).join('')+r.n.map(function(x){return'<td class="n">'+e(x)+'</td>'}).join(''))+'</tr>'}).join('')+'</tbody></table>'}
+function weeks(m){var g=[],last;m.days.forEach(function(r){var k=week(r.d);if(k!==last){g.push([]);last=k}g[g.length-1].push(r)});
+ var nm=nextMeal(),hit=g.findIndex(function(a){return nm&&a.some(function(r){return r.d===nm.d})});if(hit<0)hit=0;
+ return'<section class="weeks"><h2>'+e(m.roc)+' 每週菜單</h2>'+g.map(function(a,i){var on=a.filter(function(r){return !r.holiday});
+  return'<details'+(i===hit?' open':'')+'><summary>'+md(a[0].d)+(a.length>1?' 到 '+md(a[a.length-1].d):'')+(a.some(function(r){return r.d===today})?' <small>今天在這一週</small>':'')+'</summary><div class="days">'+
+  a.map(function(r){return'<div class="day'+(r.d===today?' now':'')+'"><div class="dt">'+md(r.d)+'<span>週'+e(r.wd)+'</span></div><div>'+(r.holiday?'<div class="main">'+e(r.holiday)+'</div>':
+   '<div class="main">'+e(r.main)+'</div><div class="rest">'+['staple','side','veg','soup','extra'].filter(function(k){return r[k]}).map(function(k){var t=tint(r,k);return t?'<mark class="'+t+'">'+e(r[k])+'</mark>':'<span>'+e(r[k])+'</span>'}).join('')+'</div><div class="kcal">'+e(r.n[6])+' 大卡</div>')+'</div></div>'}).join('')+'</div>'+
+  (on.length?'<details class="nut"><summary>這一週的營養成分</summary><table><thead><tr><th></th>'+on.map(function(r){return'<th scope="col">'+md(r.d)+'</th>'}).join('')+'</tr></thead><tbody>'+N.map(function(n,j){return'<tr><th scope="row">'+n+'</th>'+on.map(function(r){return'<td>'+e(r.n[j])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></details>':'')+'</details>'}).join('')+'</section>'}
+function draw(){var m=data.months.filter(function(x){return x.id===cur})[0];
+ view.innerHTML='<nav class="months" aria-label="選擇月份">'+data.months.map(function(x){return'<button type="button" data-m="'+x.id+'" aria-pressed="'+(x.id===cur)+'">'+(data.months.every(function(y){return y.id.slice(0,4)===x.id.slice(0,4)})?e(x.roc.replace(/^.*年/,'')):e(x.roc))+'</button>'}).join('')+'</nav>'+
+  todayBox()+table(m)+weeks(m)+'<ul class="key">'+(m.days.some(function(r){return tint(r,'veg')})?'<li><i class="org"></i>有機蔬菜</li>':'')+(m.days.some(function(r){return r.sweet})?'<li><i class="sweet"></i>甜湯</li>':'')+(m.note?'<li>'+e(m.note)+'</li>':'')+'</ul>';
+ view.setAttribute('aria-busy','false');$('upd').textContent='資料更新：'+data.updated;
+ var base=(window.MENU_BASE||location.href.split(/[?#]/)[0].replace(/index\.html$/,''));
+ $('aImg').href=base+'images/'+cur+'.png?v='+data.updated;$('aPrint').href=base+'?m='+cur+'&print=1';$('aFull').href=base+'?m='+cur}
+function start(d){data=d;var nm=nextMeal(),ids=d.months.map(function(m){return m.id});
+ cur=ids.indexOf(q.get('m'))>-1?q.get('m'):nm?d.months.filter(function(m){return m.days.indexOf(nm)>-1})[0].id:ids[0];draw();
+ if(q.get('print'))setTimeout(function(){window.print()},500)}
+function load(){if(window.MENU_DATA)return start(window.MENU_DATA);
+ fetch('data/menus.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){
+  view.innerHTML='<div class="err">菜單暫時讀不到，請再試一次。<br><button type="button" id="again">重新讀取</button></div>';$('again').onclick=load})}
+view.addEventListener('click',function(ev){var b=ev.target.closest('[data-m]');if(b){cur=b.dataset.m;draw();view.querySelector('[aria-pressed=true]').focus()}});
+var dots=$('dots'),menu=$('menu');
+function shut(f){menu.hidden=true;dots.setAttribute('aria-expanded','false');if(f)dots.focus()}
+dots.onclick=function(){if(!menu.hidden)return shut();menu.hidden=false;dots.setAttribute('aria-expanded','true');menu.querySelector('a').focus()};
+document.addEventListener('click',function(ev){if(!menu.hidden&&!ev.target.closest('header'))shut()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!menu.hidden)shut(true)});
+menu.addEventListener('click',function(){shut()});
+load();
+})();
+</script>
+</body>
+</html>
